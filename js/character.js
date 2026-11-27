@@ -92,19 +92,6 @@ class Character2D {
         this.plane.castShadow = true;
         this.plane.receiveShadow = false;
         this.meshGroup.add(this.plane);
-
-        // Paper Backing / Thickness Plate (adds real Paper Mario 3D thickness feel!)
-        const backGeom = new THREE.PlaneGeometry(1.6, 1.6);
-        const backMat = new THREE.MeshStandardMaterial({
-            color: 0xf1f5f9,
-            roughness: 0.9,
-            side: THREE.BackSide,
-            shadowSide: THREE.DoubleSide
-        });
-        this.backPlane = new THREE.Mesh(backGeom, backMat);
-        this.backPlane.position.set(0, 0.8, -this.paperThickness * 0.5);
-        this.backPlane.castShadow = true;
-        this.meshGroup.add(this.backPlane);
     }
 
     buildDropShadow() {
