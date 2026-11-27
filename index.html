@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2D Character in 3D World</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗡️</text></svg>">
+</head>
+<body>
+    <!-- 3D Canvas Rendering Target -->
+    <div id="canvas-container"></div>
+
+    <!-- Top HUD Bar -->
+    <div id="hud">
+        <div class="hud-group">
+            <div class="hud-card">
+                <span class="game-title">2D in 3D Realm</span>
+            </div>
+            <div class="hud-card">
+                <span class="coin-icon">🪙</span>
+                <span id="hud-coins">0</span>
+            </div>
+            <div class="hud-card">
+                <span class="gem-icon">💎</span>
+                <span id="hud-gems">0</span>
+            </div>
+            <div class="hud-card">
+                <span>Score:</span>
+                <span id="hud-score" style="color: #38bdf8;">0</span>
+            </div>
+        </div>
+
+        <div class="hud-group">
+            <button id="btn-music" class="hud-btn" title="Toggle cozy background music">🎶 Music: OFF</button>
+            <button id="btn-mute" class="hud-btn" title="Toggle sound effects">🔊 Sound: ON</button>
+            <button id="btn-help" class="hud-btn" title="View controls and tips">❓ Help</button>
+        </div>
+    </div>
+
+    <!-- Left Floating Dock / Controls -->
+    <div id="side-dock">
+        <!-- Character Switcher -->
+        <div class="panel-section">
+            <div class="panel-title">Hero Select</div>
+            <div class="char-grid">
+                <button class="char-btn active" data-char="knight" title="Brave armored knight with cape and sword">
+                    <span class="emoji">🗡️</span>
+                    <span class="label">Knight (1)</span>
+                </button>
+                <button class="char-btn" data-char="mage" title="Mystic starry wizard with glowing staff">
+                    <span class="emoji">🧙</span>
+                    <span class="label">Mage (2)</span>
+                </button>
+                <button class="char-btn" data-char="cat" title="Swift feline rogue with satchel">
+                    <span class="emoji">🐱</span>
+                    <span class="label">Cat (3)</span>
+                </button>
+                <button class="char-btn" data-char="paper" title="Paper Mario style cutout hero">
+                    <span class="emoji">📄</span>
+                    <span class="label">Paper (4)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Camera Mode -->
+        <div class="panel-section">
+            <div class="panel-title">Camera Mode</div>
+            <select id="cam-mode-select" class="select-control">
+                <option value="orbit">Free Orbit Cam</option>
+                <option value="papermario">Paper Mario 2.5D</option>
+                <option value="isometric">Isometric View</option>
+                <option value="topdown">Top-Down ARPG</option>
+            </select>
+        </div>
+
+        <!-- Billboard Mode -->
+        <div class="panel-section">
+            <div class="panel-title">2D Plane Mode</div>
+            <select id="billboard-mode-select" class="select-control">
+                <option value="y-axis">Y-Axis Facing (2.5D)</option>
+                <option value="full">Full Spherical</option>
+                <option value="fixed">Fixed 3D Cutout</option>
+            </select>
+        </div>
+
+        <!-- Time of Day -->
+        <div class="panel-section">
+            <div class="panel-title">Atmosphere</div>
+            <div class="time-row">
+                <button class="time-btn active" data-time="0.35">Day</button>
+                <button class="time-btn" data-time="0.75">Sunset</button>
+                <button class="time-btn" data-time="0.0">Night</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Dialogue Box -->
+    <div id="dialogue-box" class="hidden">
+        <div class="dialogue-header">
+            <span id="dialogue-speaker">NPC Name</span>
+            <span class="dialogue-prompt">[Click or press E]</span>
+        </div>
+        <p id="dialogue-text">Dialogue message goes here...</p>
+    </div>
+
+    <!-- On-Screen Touch Controls (Mobile / Phone) -->
+    <div id="touch-controls">
+        <div id="joystick-base">
+            <div id="joystick-thumb"></div>
+        </div>
+        <div id="touch-buttons">
+            <button id="btn-sprint" class="touch-btn">RUN</button>
+            <button id="btn-attack" class="touch-btn">
+                <span class="t-icon">⚔️</span>
+                <span>HIT</span>
+            </button>
+            <button id="btn-jump" class="touch-btn">
+                <span class="t-icon">▲</span>
+                <span>JUMP</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Help & Controls Modal -->
+    <div id="help-modal" class="hidden">
+        <div class="modal-header">
+            <h3 class="modal-title">🎮 How to Play</h3>
+            <button id="btn-close-help" class="btn-close">&times;</button>
+        </div>
+        <div class="help-grid">
+            <div class="help-item">
+                <span class="key">W A S D</span> Move Character
+            </div>
+            <div class="help-item">
+                <span class="key">SPACE</span> Jump
+            </div>
+            <div class="help-item">
+                <span class="key">SHIFT</span> Sprint / Run
+            </div>
+            <div class="help-item">
+                <span class="key">E / Click</span> Attack / Interact
+            </div>
+            <div class="help-item">
+                <span class="key">F</span> Emote Dance
+            </div>
+            <div class="help-item">
+                <span class="key">1 2 3 4</span> Switch Hero
+            </div>
+            <div class="help-item">
+                <span class="key">Drag Mouse</span> Orbit Camera
+            </div>
+            <div class="help-item">
+                <span class="key">Scroll Wheel</span> Zoom In/Out
+            </div>
+        </div>
+        <div class="help-features">
+            <p>🌟 <strong>2D in 3D Magic:</strong> Notice real-time 3D shadow silhouettes cast onto terrain, paper-flip rotations when changing directions, and customizable camera modes!</p>
+            <p style="margin-top: 6px;">💥 <strong>Interactables:</strong> Smash clay pots and wooden crates for coins, bounce on red mushrooms to leap onto ancient ruins, unlock chests, and chat with friendly village folk!</p>
+        </div>
+    </div>
+
+    <!-- Three.js Local Library with CDN Fallback -->
+    <script src="lib/three.min.js"></script>
+    <script>
+        if (typeof THREE === 'undefined') {
+            document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+        }
+    </script>
+
+    <!-- Game Scripts -->
+    <script src="js/audio.js"></script>
+    <script src="js/sprites.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/character.js"></script>
+    <script src="js/props.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
