@@ -184,21 +184,19 @@ class Character2D {
             camForward.normalize();
 
             const camRight = new THREE.Vector3();
-            camRight.crossVectors(new THREE.Vector3(0, 1, 0), camForward).normalize();
+            camRight.crossVectors(camForward, new THREE.Vector3(0, 1, 0)).normalize();
 
-            moveDir.addScaledVector(camRight, -input.moveX);
+            moveDir.addScaledVector(camRight, input.moveX);
             moveDir.addScaledVector(camForward, -input.moveZ);
             moveDir.normalize();
 
             // Set Facing Direction & Paper Flip target
-            // Calculate screen-space movement or camera-relative horizontal movement
-            const dotRight = moveDir.dot(camRight);
-            if (Math.abs(dotRight) > 0.1) {
-                const newFacing = dotRight < 0 ? 1 : -1;
-                if (newFacing !== this.facing) {
-                    this.facing = newFacing;
-                    this.targetFlipAngle += Math.PI; // Full paper flip rotation
-                }
+            if (input.moveX > 0.05) {
+                this.facing = 1;
+                this.targetFlipAngle = 0;
+            } else if (input.moveX < -0.05) {
+                this.facing = -1;
+                this.targetFlipAngle = Math.PI;
             }
         }
 
