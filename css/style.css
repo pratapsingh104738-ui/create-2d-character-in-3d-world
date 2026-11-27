@@ -1,0 +1,483 @@
+/* Modern Glassmorphic Game UI Stylesheet */
+:root {
+    --bg-glass: rgba(15, 23, 42, 0.72);
+    --bg-glass-card: rgba(30, 41, 59, 0.75);
+    --border-glass: rgba(255, 255, 255, 0.15);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-gold: #fbbf24;
+    --accent-cyan: #38bdf8;
+    --accent-blue: #3b82f6;
+    --accent-red: #ef4444;
+    --accent-green: #22c55e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #0f172a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+}
+
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* =========================================
+   TOP HUD BAR
+========================================= */
+#hud {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.hud-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.hud-card {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.game-title {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+.coin-icon {
+    color: var(--accent-gold);
+    font-size: 17px;
+    filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.6));
+}
+
+.gem-icon {
+    color: var(--accent-cyan);
+    font-size: 17px;
+    filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.6));
+}
+
+.hud-btn {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    color: var(--text-main);
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.hud-btn:hover {
+    background: rgba(51, 65, 85, 0.85);
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.hud-btn.active {
+    background: rgba(37, 99, 235, 0.8);
+    border-color: #60a5fa;
+}
+
+.hud-btn.off {
+    opacity: 0.65;
+}
+
+/* =========================================
+   SIDE PANEL (Character & Settings Dock)
+========================================= */
+#side-dock {
+    position: absolute;
+    left: 16px;
+    top: 76px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 200px;
+    pointer-events: auto;
+}
+
+.panel-section {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.panel-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.char-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.char-btn {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--border-glass);
+    color: var(--text-main);
+    padding: 8px 6px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.18s ease;
+}
+
+.char-btn span.emoji {
+    font-size: 18px;
+}
+
+.char-btn span.label {
+    font-size: 11px;
+}
+
+.char-btn:hover {
+    background: rgba(51, 65, 85, 0.9);
+}
+
+.char-btn.active {
+    background: #2563eb;
+    border-color: #93c5fd;
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+}
+
+.select-control {
+    width: 100%;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid var(--border-glass);
+    color: var(--text-main);
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+}
+
+.time-row {
+    display: flex;
+    gap: 4px;
+}
+
+.time-btn {
+    flex: 1;
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--border-glass);
+    color: var(--text-main);
+    padding: 6px 4px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.18s;
+}
+
+.time-btn:hover {
+    background: rgba(51, 65, 85, 0.9);
+}
+
+.time-btn.active {
+    background: #0284c7;
+    border-color: #7dd3fc;
+}
+
+/* =========================================
+   BOTTOM DIALOGUE MODAL
+========================================= */
+#dialogue-box {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 580px;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 2px solid rgba(148, 163, 184, 0.35);
+    border-radius: 16px;
+    padding: 16px 20px;
+    z-index: 20;
+    cursor: pointer;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#dialogue-box.hidden {
+    display: none;
+}
+
+.dialogue-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+#dialogue-speaker {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dialogue-prompt {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+#dialogue-text {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--text-main);
+}
+
+/* =========================================
+   HELP MODAL
+========================================= */
+#help-modal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 40px);
+    max-width: 460px;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-radius: 18px;
+    padding: 24px;
+    z-index: 30;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+}
+
+#help-modal.hidden {
+    display: none;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.modal-title {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.btn-close {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.help-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.help-item {
+    background: rgba(30, 41, 59, 0.6);
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.help-item span.key {
+    display: inline-block;
+    background: #334155;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-right: 6px;
+}
+
+.help-features {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 12px;
+}
+
+/* =========================================
+   TOUCH CONTROLS FOR MOBILE / PHONE
+========================================= */
+#touch-controls {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    right: 0;
+    height: 140px;
+    z-index: 15;
+    pointer-events: none;
+    display: none; /* activated on touch screens */
+}
+
+@media (pointer: coarse), (max-width: 800px) {
+    #touch-controls {
+        display: block;
+    }
+    #side-dock {
+        top: 66px;
+        max-width: 140px;
+        transform: scale(0.9);
+        transform-origin: top left;
+    }
+    #dialogue-box {
+        bottom: 170px;
+    }
+}
+
+#joystick-base {
+    position: absolute;
+    bottom: 16px;
+    left: 24px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(30, 41, 59, 0.55);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    touch-action: none;
+}
+
+#joystick-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.5);
+    pointer-events: none;
+    transition: transform 0.05s ease-out;
+}
+
+#touch-buttons {
+    position: absolute;
+    bottom: 16px;
+    right: 24px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-end;
+    pointer-events: auto;
+}
+
+.touch-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+}
+
+.touch-btn span.t-icon {
+    font-size: 18px;
+}
+
+#btn-jump {
+    background: rgba(16, 185, 129, 0.75);
+}
+
+#btn-attack {
+    background: rgba(239, 68, 68, 0.75);
+}
+
+#btn-sprint {
+    width: 48px;
+    height: 48px;
+    font-size: 10px;
+    background: rgba(99, 102, 241, 0.65);
+    margin-bottom: 8px;
+}
+
+#btn-sprint.active {
+    background: rgba(99, 102, 241, 0.95);
+    box-shadow: 0 0 14px rgba(99, 102, 241, 0.8);
+}
