@@ -138,75 +138,71 @@ class ControlsManager {
 
         if (!joyBase) return;
 
-        joyBase.addEventListener('touchstart', (e) => {
+        joyBase.addEventListener('pointerdown', (e) => {
             e.preventDefault();
-            const touch = e.changedTouches[0];
             const rect = joyBase.getBoundingClientRect();
             this.touchJoystick.active = true;
-            this.touchJoystick.touchId = touch.identifier;
+            this.touchJoystick.pointerId = e.pointerId;
             this.touchJoystick.startX = rect.left + rect.width / 2;
             this.touchJoystick.startY = rect.top + rect.height / 2;
-            this.handleTouchJoystick(touch.clientX, touch.clientY, joyThumb);
-        }, { passive: false });
+            joyBase.setPointerCapture && joyBase.setPointerCapture(e.pointerId);
+            this.handlePointerJoystick(e.clientX, e.clientY, joyThumb);
+        });
 
-        window.addEventListener('touchmove', (e) => {
-            if (!this.touchJoystick.active) return;
-            for (let i = 0; i < e.changedTouches.length; i++) {
-                const touch = e.changedTouches[i];
-                if (touch.identifier === this.touchJoystick.touchId) {
-                    this.handleTouchJoystick(touch.clientX, touch.clientY, joyThumb);
-                    break;
-                }
-            }
-        }, { passive: false });
+        joyBase.addEventListener('pointermove', (e) => {
+            if (!this.touchJoystick.active || e.pointerId !== this.touchJoystick.pointerId) return;
+            this.handlePointerJoystick(e.clientX, e.clientY, joyThumb);
+        });
 
         const endJoystick = (e) => {
-            for (let i = 0; i < e.changedTouches.length; i++) {
-                if (e.changedTouches[i].identifier === this.touchJoystick.touchId) {
-                    this.touchJoystick.active = false;
-                    this.touchJoystick.touchId = null;
-                    this.moveX = 0;
-                    this.moveZ = 0;
-                    if (joyThumb) joyThumb.style.transform = `translate(0px, 0px)`;
-                    break;
-                }
+            if (this.touchJoystick.active && e.pointerId === this.touchJoystick.pointerId) {
+                this.touchJoystick.active = false;
+                this.touchJoystick.pointerId = null;
+                this.moveX = 0;
+                this.moveZ = 0;
+                if (joyThumb) joyThumb.style.transform = `translate(0px, 0px)`;
             }
         };
 
-        window.addEventListener('touchend', endJoystick);
-        window.addEventListener('touchcancel', endJoystick);
+        joyBase.addEventListener('pointerup', endJoystick);
+        joyBase.addEventListener('pointercancel', endJoystick);
 
-        // Mobile Buttons
+        // Mobile / Screen Buttons (Pointer events for instant touch & click)
         if (btnJump) {
-            btnJump.addEventListener('touchstart', (e) => {
+            btnJump.addEventListener('pointerdown', (e) => {
                 e.preventDefault();
                 this.jump = true;
-            }, { passive: false });
-            btnJump.addEventListener('touchend', () => { this.jump = false; });
+            });
+            btnJump.addEventListener('pointerup', () => { this.jump = false; });
+            btnJump.addEventListener('pointercancel', () => { this.jump = false; });
         }
 
         if (btnAttack) {
-            btnAttack.addEventListener('touchstart', (e) => {
+            btnAttack.addEventListener('pointerdown', (e) => {
                 e.preventDefault();
                 this.attack = true;
                 this.interact = true;
-            }, { passive: false });
-            btnAttack.addEventListener('touchend', () => {
+            });
+            btnAttack.addEventListener('pointerup', () => {
+                this.attack = false;
+                this.interact = false;
+            });
+            btnAttack.addEventListener('pointercancel', () => {
                 this.attack = false;
                 this.interact = false;
             });
         }
 
         if (btnSprint) {
-            btnSprint.addEventListener('touchstart', (e) => {
+            btnSprint.addEventListener('pointerdown', (e) => {
                 e.preventDefault();
                 this.sprint = !this.sprint;
                 btnSprint.classList.toggle('active', this.sprint);
-            }, { passive: false });
+            });
         }
     }
 
-    handleTouchJoystick(clientX, clientY, joyThumb) {
+    handlePointerJoystick(clientX, clientY, joyThumb) {
         let dx = clientX - this.touchJoystick.startX;
         let dy = clientY - this.touchJoystick.startY;
         const dist = Math.hypot(dx, dy);
